@@ -1,1 +1,149 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmakeke Connect NG</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f8fc;color:#172b4d}
+header{background:#0756a5;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:14px;font-size:14px}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#0756a5,#168bd1);color:white}
+.hero h1{font-size:35px;margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.6;margin-bottom:25px}
+.btn{display:inline-block;padding:14px 22px;border-radius:7px;text-decoration:none;font-weight:bold;margin:5px;border:0;cursor:pointer}
+.white{background:white;color:#0756a5}
+.green{background:#16a34a;color:white}
+.blue{background:#0756a5;color:white}
+section{padding:45px 7%;text-align:center}
+h2{font-size:27px;margin-bottom:15px}
+.intro{color:#60738a;margin-bottom:25px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #142d4812}
+.card h3{margin-bottom:12px;color:#0756a5}
+.card p{line-height:1.6;color:#60738a}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd6e2;border-radius:7px;font-size:15px}
+form{max-width:500px;margin:20px auto;text-align:left;background:white;padding:22px;border-radius:12px}
+label{font-weight:bold;font-size:14px}
+form button{width:100%;margin-top:12px}
+.booking{background:#e7f2fc}
+footer{background:#102b49;color:white;text-align:center;padding:28px 15px;line-height:2}
+.small{font-size:12px;color:#d5e3f2}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🛺 Emmakeke Connect NG</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#booking">Book a Ride</a>
+<a href="#riders">Join Us</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Your Ride, Just a Click Away!</h1>
+<p>Connecting passengers with nearby Keke riders across Port Harcourt and beyond.</p>
+<a href="#booking" class="btn white">Book a Keke</a>
+<a href="#riders" class="btn green">Become a Rider</a>
+</div>
+
+<section>
+<h2>Welcome to Emmakeke Connect NG</h2>
+<p class="intro">A smarter way to connect passengers and Keke riders. Find a rider, discuss your journey and arrange your trip with ease.</p>
+<div class="cards">
+<div class="card">
+<h3>🛺 Find a Rider</h3>
+<p>Connect with Keke riders and arrange your transportation.</p>
+</div>
+<div class="card">
+<h3>📱 Easy Booking</h3>
+<p>Contact riders through WhatsApp or phone to discuss your trip.</p>
+</div>
+<div class="card">
+<h3>💳 Payment Options</h3>
+<p>Cash and online payment options are planned for your convenience.</p>
+</div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<h2>Book Your Keke Ride</h2>
+<p class="intro">Enter your journey details to contact our booking team.</p>
+<form onsubmit="bookRide(event)">
+<label>Your Name</label>
+<input id="passenger" type="text" placeholder="Enter your name" required>
+<label>Pickup Location</label>
+<input id="pickup" type="text" placeholder="Where should we pick you up?" required>
+<label>Destination</label>
+<input id="destination" type="text" placeholder="Where are you going?" required>
+<label>Preferred Payment</label>
+<select id="payment">
+<option>Cash</option>
+<option>Online payment</option>
+</select>
+<button class="btn blue" type="submit">Book Through WhatsApp</button>
+</form>
+</section>
+
+<section id="riders">
+<h2>Become an Emmakeke Rider</h2>
+<p class="intro">Are you a Keke rider in Port Harcourt? Join our growing network and connect with passengers.</p>
+<form onsubmit="applyRider(event)">
+<label>Full Name</label>
+<input id="ridername" placeholder="Your full name" required>
+<label>Phone Number</label>
+<input id="riderphone" type="tel" placeholder="Your phone number" required>
+<label>Operating Area</label>
+<input id="riderarea" placeholder="Your operating area" required>
+<label>Do you own a Keke?</label>
+<select id="ownership">
+<option>Yes</option>
+<option>No</option>
+</select>
+<button class="btn blue" type="submit">Apply to Join</button>
+</form>
+</section>
+
+<footer>
+<strong>Emmakeke Connect NG</strong>
+<p>Connecting Port Harcourt, One Ride at a Time.</p>
+<p>Port Harcourt, Rivers State, Nigeria.</p>
+<p class="small">© 2026 Emmakeke Connect NG. All rights reserved.</p>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "234XXXXXXXXXX";
+
+function sendWhatsApp(message){
+if(WHATSAPP_NUMBER === "234XXXXXXXXXX"){
+alert("WhatsApp booking will be activated when the business phone number is added.");
+return;
+}
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function bookRide(e){
+e.preventDefault();
+sendWhatsApp("NEW RIDE BOOKING\nName: "+document.getElementById("passenger").value+
+"\nPickup: "+document.getElementById("pickup").value+
+"\nDestination: "+document.getElementById("destination").value+
+"\nPayment: "+document.getElementById("payment").value);
+}
+
+function applyRider(e){
+e.preventDefault();
+sendWhatsApp("NEW RIDER APPLICATION\nName: "+document.getElementById("ridername").value+
+"\nPhone: "+document.getElementById("riderphone").value+
+"\nArea: "+document.getElementById("riderarea").value+
+"\nOwns Keke: "+document.getElementById("ownership").value);
+}
+</script>
+
+</body>
+</html>
